@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the following manuscript when using this formalization."
+type: software
+repository-code: "https://github.com/ryzfsu/binary-prime-sums-modulo-variable-powers"
+title: "Binary prime sums modulo powers of the variable over finite fields"
+authors:
+  - family-names: Zhang
+    given-names: Ruiyi
+preferred-citation:
+  type: manuscript
+  title: "Binary prime sums modulo powers of the variable over finite fields"
+  authors:
+    - family-names: Zhang
+      given-names: Ruiyi
+  year: 2026

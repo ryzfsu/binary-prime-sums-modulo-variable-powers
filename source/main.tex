@@ -1,0 +1,244 @@
+\documentclass[11pt]{amsart}
+\usepackage{fullpage}
+\usepackage{amssymb,mathtools}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Binary prime sums modulo powers of the variable over finite fields},pdfauthor={Ruiyi Zhang}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\decl}[1]{\textup{(\nolinkurl{#1})}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\title[Binary prime sums over finite fields]{Binary prime sums modulo powers of the variable over finite fields}
+\author{Ruiyi Zhang}
+\address{Independent Researcher, Columbia, Maryland, USA}
+\email{ryzfsu@gmail.com}
+\date{December 6, 2026}
+\subjclass[2020]{11T55, 11P32}
+\keywords{polynomial Goldbach problem, finite fields, irreducible polynomials}
+\begin{abstract}
+Let $K$ be a finite field of order $q\ge3$. For every $n,k$ with $7\le n$, $k\le n$ and $(4q+10)n^2\le q^{n-k}$, every polynomial $A\in K[X]$ is congruent modulo $X^k$ to a sum of monic irreducibles of degrees $n-1$ and $n$. A Stepanov--Bombieri argument on a twisted Lang tower gives Weil's bound for the inverse roots of Dirichlet $L$-polynomials for characters modulo $X^k$. A second-moment estimate then bounds the residue classes missed by primes of each degree.
+\end{abstract}
+\maketitle
+\enlargethispage{3pt}
+\section{Introduction}
+Write $\mathcal P_j$ for the set of monic irreducible polynomials of degree $j$ in $K[X]$. We call its elements primes.
+
+Names in parentheses are the corresponding declarations in the Lean formalization.
+
+\begin{theorem}\label{thm:main}
+Let $K$ be a finite field of order $q\ge3$. Let $n,k\in\mathbb N$ satisfy $7\le n$, $k\le n$ and
+\begin{equation}\label{eq:width}
+ (4q+10)n^2\le q^{n-k},
+\end{equation}
+and let $A\in K[X]$. Then there exist $P\in\mathcal P_{n-1}$ and $Q\in\mathcal P_n$ such that $P+Q$ is monic of degree $n$ and $X^k\mid(P+Q-A)$.
+\end{theorem}
+
+The proof has three steps. On a twisted Lang tower each residue label modulo $X^k$ becomes a fibre, and a Stepanov--Bombieri count bounds all fibres uniformly. Summed over even extensions, this bound controls the moments of the character sums, which forces every inverse root of the Dirichlet $L$-polynomial to have absolute value at most $\sqrt q$. By Parseval, the square-root bound then leaves few residue classes that contain no prime of degree $n-1$, and few that contain no prime of degree $n$. Under \eqref{eq:width} the pairs of classes adding up to $A$ outnumber these missed classes, so some pair is hit by primes of both degrees.
+
+When $k\le n$, each class modulo $X^k$ has $q^{n-k}$ monic representatives of degree $n$. The field is fixed. Fields of characteristic two of order at least four are included.
+
+Effinger and Hayes \cite{EH} treat additive problems over polynomial rings. Bender and Pollack \cite[Theorem~1.1]{BP} treat the same summand degrees for individual monic targets. They work over odd fields in the large-field limit. Sawin and Shusterman \cite[Theorem~1.1 and Remark~1.2]{SS} note that their method gives polynomial Goldbach in odd characteristic $p$ when $q>685090p^2$. Gou, Wang and Xu \cite[Theorem~1.5]{GWX} give a pointwise asymptotic for these degrees over fixed odd fields of order greater than $10^{200}$. A preprint by CappuChira \cite[Theorem~B(i)]{CC} gives a pointwise asymptotic for odd prime powers $q\ge27{,}435{,}716$. Here we ask only for one representable target in each class, under \eqref{eq:width}.
+
+For Hayes characters over $\mathbb F_3$, Zhang \cite{ZhangHayes} gives an elementary proof of the same square-root bound.
+
+\section{The Lang tower and its labels}
+Fix $k=m+1\ge2$ and let $H=(K[X]/(X^k))^\times$. A complex character $\chi$ of $H$ extends to polynomials. It is evaluated on the residue class of a unit, and is zero otherwise. For $r>0$ let $s=q^r$, and take $L=\mathbb F_{q^{2r}}$ in an algebraic closure $\overline K$ of $K$. For $y\in L$ put
+\[
+ N_y(X)=\prod_{i=0}^{2r-1}(X-y^{q^i})\in K[X].
+\]
+This is the norm polynomial. For $u\in L^\times$, its label is the residue class of $N_{u^{-1}}$ in $H$. The label map has fibres $C_h$, the sets of $u$ with label $h$. Put $c_h=|C_h|$.
+
+\begin{lemma}\label{lem:labels}
+The counts satisfy
+\begin{equation}\label{eq:dict}
+ \sum_{h\in H}c_h=s^2-1,\qquad
+ \sum_{y\in L}\chi(N_y)=\sum_{h\in H}\chi(h)c_h .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Partition $L^\times$ by labels and reindex by $y=u^{-1}$. The $y=0$ term is zero because $X\mid N_0$.
+\end{proof}
+
+The Lang tower over $K[U]$ adjoins $\eta$ and then $w_1,\ldots,w_m$. With $w_0=1$, its equations are
+\[
+ \eta^{q-1}=-U,\qquad w_j^q-w_j=-Uw_{j-1}\quad(1\le j\le m).
+\]
+Since these equations are monic, the monomials $\eta^{t_0}\prod_{j=1}^m w_j^{t_j}$ with $0\le t_0<q-1$ and $0\le t_j<q$ form a basis over $K[U]$. Its rank is $D=(q-1)q^m=|H|$. The weight of a basis monomial is
+\[
+ t_0 q^m+\sum_{j=1}^m t_j(q^m-q^{m-j}).
+\]
+Let $W$ be the largest of these weights. Multiplying the basis by $U^i$ for $i\ge0$ gives a basis over $K$. This multiplication adds $Di$ to the weight.
+
+Each stage is irreducible, and the tower ring is a domain. At the first stage $U=-\eta^{q-1}$, so the place at infinity of $K(U)$ has a unique extension, with ramification index $q-1$. Indeed, the pole order of $\eta$ times $q-1$ equals the ramification index, which is at most $q-1$. At stage $j$, the right side of $w_j^q-w_j=-Uw_{j-1}$ has pole order $q^j-1$ at the preceding place. Indeed, the pole orders of $U$ and $w_{j-1}$ there are $(q-1)q^{j-1}$ and $q^{j-1}-1$, with $w_0=1$. Adjoin a root $w_j$, and let $E$ be the ramification index at a place of the new field. Its right side has a pole, so $w_j$ has a pole. The equation forces $w_j$ to have a pole of order $E(q^j-1)/q$. Since $q$ is coprime to $q^j-1$, we have $q\mid E$. The extension has degree at most $q$. Hence its degree and its ramification index both equal $q$, and a single place lies over the preceding one. This proves irreducibility at each stage, and freeness at each stage embeds the tower ring into its fraction-field extension. Thus the tower ring is a domain.
+
+At the top place the pole orders of $U,\eta,w_j$ are $D,q^m,q^m-q^{m-j}$, respectively. The weights of the basis over $K[U]$ are distinct modulo $D$. Suppose two weights are congruent modulo $D=(q-1)q^m$. Reducing modulo $q$ identifies their digits $t_m$, since the weight of $w_m$ is $-1$ modulo $q$. Subtract the common contribution and divide the congruence and its modulus by $q$. Repeating this step identifies $t_{m-1},\ldots,t_1$. The remaining congruence modulo $q-1$ identifies $t_0$. Thus the monomials over $K$ have distinct pole orders. The weighted degree of a nonzero element is the maximum weight among its terms, hence its pole order. Weighted degree is therefore additive under products.
+
+\section{The fibre bound}
+Represent $h\in H$ by $h(X)=\sum_{i=0}^m h_iX^i$, with $h_0\ne0$. In the truncated polynomial ring modulo $X^{m+1}$, write $G=\eta\sum_{j=0}^m w_j X^j$. A superscript in parentheses denotes Frobenius on coefficients. The tower equations imply
+\[
+ G^{(q)}=-U(1-UX)G .
+\]
+The coefficients of $h$ lie in $K$, so multiplying $G$ by $h_0^{-2}h$ preserves this equation. Define $\tau_h$ on the generators by fixing $U$ and setting
+\[
+ \tau_h(\eta)=h_0^{-1}\eta,
+ \qquad
+ \tau_h(w_j)=h_0^{-1}\sum_{i=0}^j h_iw_{j-i}\quad(1\le j\le m).
+\]
+These formulas preserve the tower relations. Write $w'_j=h_0^{-1}\sum_{i=0}^j h_iw_{j-i}$. Since $h_i^q=h_i$ and $w_0=1$, we have $(w'_j)^q-w'_j=-Uw'_{j-1}$. The rescaling of $\eta$ preserves $\eta^{q-1}=-U$ since $h_0^{q-1}=1$. Thus $\tau_h$ is a tower endomorphism.
+The pole orders of the $w_j$ increase with $j$, so $\tau_h$ does not increase monomial weights.
+
+For $u\in C_h$, let $g$ be any evaluation of the tower in $\overline K$ over $U=u$. Iterating coefficient Frobenius $2r$ times multiplies $g(G)$ by
+\[
+ \prod_{i=0}^{2r-1}\bigl[-u^{q^i}(1-u^{q^i}X)\bigr].
+\]
+This product equals $(\prod_i -u^{q^i})^2 N_{u^{-1}}(X)$. The constant term of $N_{u^{-1}}$ is $(\prod_i -u^{q^i})^{-1}=h_0$, so the product reduces to $h_0^{-2}h(X)$. The constant coefficients give $g(\eta)^{s^2}=h_0^{-1}g(\eta)$. Since $g(\eta)^{q-1}=-u\ne0$, we can cancel $g(\eta)^{s^2}$ in each higher coefficient. Thus $g\circ\tau_h$ and $f\mapsto g(f)^{s^2}$ agree on the generators, and on $U$ since $u\in L$. Hence, for every tower element $f$,
+\begin{equation}\label{eq:twist}
+ g(\tau_h f)=g(f)^{s^2}
+\end{equation}.
+
+Write $b_i$ for the monomials over $K$ and $\lambda_i$ for their weights.
+
+\begin{lemma}\label{lem:tower-auxiliary}
+Suppose $s\ge2W+5$. Let $I$ index the monomials of weight at most $s-1$, and $J$ those of weight at most $s+3W+3$. For each $h$ there are coefficients $a_{ij}\in K$ such that
+\[
+ B=\sum_{(i,j)\in I\times J}a_{ij} b_i b_j^s\ne0,
+ \qquad
+ \sum_{(i,j)\in I\times J}a_{ij} b_i^s\tau_h(b_j)=0.
+\]
+The weighted degree of $B$ is at most $(s-1)+s(s+3W+3)$.
+\end{lemma}
+
+\begin{proof}
+Let $\ell(t)$ count the monomials of weight at most $t$. The $D$ weights of the basis over $K[U]$ form a complete residue system modulo $D$. So every integer at least $W$ is one of them plus a nonnegative multiple of $D$. Hence every integer from $W$ through $t$ is a weight. The weights are distinct nonnegative integers. Thus $t-W\le\ell(t)\le t+1$ for $t\ge W$.
+
+Put $L_1=s-1$ and $L_2=s+3W+3$. The twisted terms $b_i^s\tau_h(b_j)$ lie in the span of the monomials of weight at most $sL_1+L_2$. The lower bound on $\ell(L_1)\ell(L_2)$ exceeds the upper bound on $\ell(sL_1+L_2)$, since
+\[
+ (L_1-W)(L_2-W)-(sL_1+L_2+1)=(W+2)(s-2W-5)+W+3>0.
+\]
+Rank--nullity therefore gives a nonzero coefficient vector $(a_{ij})$ for which the twisted sum vanishes.
+
+The terms $b_i b_j^s$ have weights $\lambda_i+s\lambda_j$. These are distinct because $0\le\lambda_i<s$ and the basis weights are distinct. The summand of largest weight with nonzero coefficient survives. Thus $B\ne0$, and every summand has weight at most $L_1+sL_2$.
+\end{proof}
+
+\begin{lemma}\label{lem:fibre}
+For $s\ge2W+5$, every $h\in H$ satisfies
+\begin{equation}\label{eq:fibrebound}
+ D c_h\le (s-1)+s(s+3W+3).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $B$ and $a_{ij}$ from Lemma~\ref{lem:tower-auxiliary}. The weighted degree of $B$ is at most the right side of \eqref{eq:fibrebound}.
+Since $s$ is a power of the characteristic, raising to $s$ is additive. By \eqref{eq:twist} and $a_{ij}^s=a_{ij}$, evaluation at any point over $u\in C_h$ gives $g(B)^s=0$. Hence $g(B)=0$.
+
+The norm of $B$ is the determinant of multiplication by $B$ in the $K[U]$-basis. The tower is a domain and $B\ne0$, so multiplication by $B$ is injective. Hence this determinant is nonzero. Let $b'_i$ be the basis over $K[U]$, with weights $\omega_i$. Write $T_{ij}$ for the matrix entries. If $T_{ij}\ne0$, the pole order of $T_{ij}b'_i$ is $D\deg_U T_{ij}+\omega_i$. The weights are distinct modulo $D$, so nothing cancels in the expansion of $Bb'_j$. Thus
+\[
+ D\deg_U T_{ij}\le \operatorname{wdeg}(B)+\omega_j-\omega_i,
+\]
+where $\operatorname{wdeg}$ denotes weighted degree. Sum these inequalities along a nonzero term of the determinant. The basis weights cancel. Each term, and hence the determinant, has degree at most $\operatorname{wdeg}(B)$. Each nonzero $u\in C_h$ gives $D$ distinct evaluations of the tower. Indeed, the first equation has distinct roots at $u\ne0$, and each later equation has derivative $-1$. After base change, the fibre algebra is a product of $D$ copies of $\overline K$. Vanishing in all factors makes every entry of the multiplication matrix divisible by $U-u$. So the norm has a zero of order at least $D$ at each such $u$. The factors $(U-u)^D$ for distinct $u$ are coprime. Comparing degrees proves \eqref{eq:fibrebound} \decl{BinaryPrimeSums.LangTorsor.tower_fibre_upper}.
+\end{proof}
+
+\section{Even moments and inverse roots}
+Fix a nonprincipal $\chi$ modulo $X^k$. For $k\ge2$ and $r\ge2W+5$ we have $s=q^r\ge2W+5$. By Lemma~\ref{lem:labels} and Lemma~\ref{lem:fibre}, the real numbers $c_h-(s^2-1)/D$ sum to zero. Each of them is at most $s(3W+4)/D$. The sum of their absolute values is twice the sum of their positive parts. Since $D\ge2$ and $\sum_h\chi(h)=0$, we get
+\begin{equation}\label{eq:moment}
+ \left|\sum_{y\in L}\chi(N_y)\right|
+ \le D(3W+4)q^r
+\end{equation}.
+
+\begin{lemma}\label{lem:moments}
+For $k\ge1$ and nonprincipal $\chi$, the Dirichlet series
+\[
+ \mathcal L_\chi(z)=\sum_{F\ \mathrm{monic}}\chi(F)z^{\deg F}
+\]
+is a polynomial. It factors as $\prod_{i=1}^v(1-\alpha_i z)$ with $v\le k-1$. For each degree-$d$ extension $L/K$ with $d>0$,
+\begin{equation}\label{eq:rootmom}
+ \sum_{i=1}^v\alpha_i^d=-\sum_{y\in L}\chi(N_y),
+\end{equation}
+where $N_y$ is formed with $d$ factors.
+\end{lemma}
+\begin{proof}
+The monic polynomials of each degree $j\ge k$ are equidistributed modulo $X^k$. So the coefficients in these degrees vanish. Factor the remaining polynomial, which has constant term one. An orbit of degree $e\mid d$ contributes $e\chi(P)^{d/e}$ for its monic irreducible $P$. The Euler product and its logarithmic derivative give \eqref{eq:rootmom}.
+\end{proof}
+
+\begin{lemma}\label{lem:radius}
+Let $\rho>0$ and fix a constant $\kappa\ge0$ independent of $r$. Suppose a finite list of complex numbers $\alpha_i$ satisfies $|\sum_i\alpha_i^{2r}|\le \kappa\rho^{2r}$ for all sufficiently large $r$. Then $|\alpha_i|\le\rho$ for every $i$.
+\end{lemma}
+\begin{proof}
+Group equal nonzero values $\beta=\alpha_i^2$ with multiplicities $\nu_\beta$. Up to a constant term, the generating function of the power sums is a sum of terms $\nu_\beta/(1-\beta z)$. Each pole survives. The hypothesis gives radius of convergence at least $1/\rho^2$. Thus $|\beta|\le\rho^2$ \decl{BinaryPrimeSums.norm_le_of_even_eventual_list_power_sum_bound}.
+\end{proof}
+
+Take $\rho=\sqrt q$ in Lemma~\ref{lem:radius}, and use \eqref{eq:moment} and \eqref{eq:rootmom} in degrees $2r$. Then $|\alpha_i|\le\sqrt q$. At $k=1$ the list of inverse roots is empty by Lemma~\ref{lem:moments}. At $k=0$ there is no nonprincipal character. The derivation of Theorem~\ref{thm:main} from the fibre counts passes through this root bound.
+
+\section{Prime sums in residue classes}
+For $k>0$ keep $H=(K[X]/(X^k))^\times$ and $D=|H|$. For $j>k$ let $Z_j$ be the set of elements of $H$ that contain no prime in $\mathcal P_j$.
+
+For $j\ge1$, the derivative of $X^{q^j}-X$ is $-1$, so its roots are simple. Its irreducible divisors are exactly those of degrees dividing $j$ \cite[Lemma~5.4]{Conrad}. By squarefreeness, comparison of degrees gives
+$q^j=\sum_{e\mid j}e|\mathcal P_e|$.
+For $j\ge2$, the proper divisors contribute at most
+$\sum_{e=1}^{\lfloor j/2\rfloor}q^e<q^j/2$, since $q\ge3$.
+For $j=1$ we have $|\mathcal P_1|=q$. Thus $j|\mathcal P_j|>q^j/2$ for all $j\ge1$.
+
+\begin{lemma}\label{lem:holes}
+For $j>k>0$,
+\[
+ |Z_j|\le\frac{4D^2(k+2)^2}{q^j}.
+\]
+\end{lemma}
+\begin{proof}
+By the Euler product, $-\sum_i\alpha_i^j$ equals $\sum_{e\mid j} e\sum_{P\in\mathcal P_e}\chi(P)^{j/e}$. The terms with $e<j$ have total absolute value at most $2q^{j/2}$. This follows from $e|\mathcal P_e|\le q^e$ and the geometric sum over $e\le j/2$. There are at most $k-1$ inverse roots, so the coefficient $k+1$ suffices. We use the weaker bound
+\[
+ \left|j\sum_{P\in\mathcal P_j}\chi(P)\right|\le(k+2)q^{j/2}
+\]
+for every nonprincipal $\chi$.
+
+Let $R_j(h)$ count primes of degree $j$ with residue $h\in H$. Since $j>k$, every prime of degree $j$ is a unit modulo $X^k$. Put $M_j=j|\mathcal P_j|/D$. The prime polynomial count gives $j|\mathcal P_j|\ge q^j/2$. By Parseval,
+\[
+ |Z_j| M_j^2\le\sum_{h\in H}|jR_j(h)-M_j|^2
+ \le \frac{D-1}{D}(k+2)^2q^j .
+\]
+Dividing by $M_j^2$ gives the claimed bound \decl{BinaryPrimeSums.ResidueClasses.finite_holes_le_of_prime_bound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+At $k=0$, the prime polynomial count gives monic primes of both required degrees. The congruence holds since $X^0=1$.
+
+For $k>0$, \eqref{eq:width} gives $n-k\ge2$, hence $k\le n-2$, since $q^{n-k}\le q$ if $n-k\le1$.
+
+Write $\bar A$ for the residue of $A$. Call a residue $h$ admissible if both $h$ and $\bar A-h$ are units. Among the $q$ possible constant coefficients of $h$, at most two violate this condition. Each allowed coefficient has $q^{k-1}$ lifts. Thus the set of admissible $h$ has size at least $q^{k-1}(q-2)$.
+
+By Lemma~\ref{lem:holes}, the number $|Z_{n-1}|+|Z_n|$ is at most
+\[
+ 4D^2(k+2)^2\bigl(q^{-(n-1)}+q^{-n}\bigr) .
+\]
+This is strictly less than $q^{k-1}(q-2)$. Indeed, substitute $D=q^{k-1}(q-1)$ and cancel positive factors. The desired inequality becomes
+\[
+ 4(q-1)^2(q+1)(k+2)^2<q(q-2)q^{n-k}.
+\]
+Use $k+2\le n$, \eqref{eq:width}, and
+\[
+ (4q+10)q(q-2)-4(q-1)^2(q+1)=2(q-3)(3q+1)+2>0 .
+\]
+These inequalities give the width bound.
+
+The map $h\mapsto\bar A-h$ on the admissible set is injective. At most $|Z_{n-1}|+|Z_n|$ of its elements lie in $Z_{n-1}$ or map into $Z_n$. Choose an element outside this union. Choose primes $P,Q$ in the two resulting classes. Then $X^k\mid(P+Q-A)$. Since $P,Q$ are monic of degrees $n-1,n$, the coefficient of $X^n$ in $P+Q$ is one \decl{BinaryPrimeSums.prime_sums_mod_X_pow}.
+\end{proof}
+
+\section*{Use of AI tools}
+The author chose the problem and the method of proof. Codex (OpenAI, GPT-6.2 Sol) traced the Lean proof and drafted the manuscript. Codex (OpenAI, GPT-6.2 Astra) compared Theorem~\ref{thm:main} with its formal statement. Claude Code (Anthropic, Claude Opus 5.5) edited the prose. Claude Code (Anthropic, Claude Opus 5.5), Antigravity (Google, Gemini 4 Neon) and Codex (OpenAI, GPT-6.2 Astra) provided independent blind reviews. The author checked every step of the proof and every reference, and takes full responsibility for the content of the paper.
+
+\section*{Statements and declarations}
+\noindent\textbf{Competing interests.} The author has no competing interests.\par
+\noindent\textbf{Funding.} No funding was received for this work.\par
+\noindent\textbf{Data availability.} The Lean~4 formalization of Theorem~\ref{thm:main} is available at \url{https://github.com/ryzfsu/binary-prime-sums-modulo-variable-powers}. The axioms of the main declaration are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{BP} A.~O. Bender and P.~Pollack, \emph{On quantitative analogues of the Goldbach and twin prime conjectures over $\mathbb F_q[t]$}, preprint (2009), arXiv:0912.1702.
+\bibitem{CC} CappuChira, \emph{Bihomogeneous Segre--Katz Betti bounds, hyperplane excision, and characteristic-independent binary Goldbach, twin primes, and short-interval Chowla over $\mathbb F_q[T]$}, preprint (2026), \url{https://github.com/CappuChira/fq-goldbach-twins-bihomogeneous}.
+\bibitem{Conrad} K.~Conrad, \emph{Finite fields}, p.~10, \url{https://kconrad.math.uconn.edu/blurbs/galoistheory/finitefields.pdf}.
+\bibitem{EH} G.~W. Effinger and D.~R. Hayes, \emph{Additive number theory of polynomials over a finite field}, Oxford Mathematical Monographs, The Clarendon Press, Oxford University Press, New York, 1991, \url{https://doi.org/10.1093/oso/9780198535836.001.0001}. MR1143282.
+\bibitem{GWX} H.~Gou, V.~Y. Wang and M.~W. Xu, \emph{Landau's problems through ratios of $L$-functions}, preprint (2026), arXiv:2611.18825.
+\bibitem{SS} W.~Sawin and M.~Shusterman, \emph{On the Chowla and twin primes conjectures over $\mathbb F_q[T]$}, Ann. of Math. (2) 196 (2022), 457--506, \url{https://doi.org/10.4007/annals.2022.196.2.1}.
+\bibitem{ZhangHayes} R.~Zhang, \emph{An elementary proof of a square-root bound for Hayes characters}, preprint (2026), \url{https://doi.org/10.5281/zenodo.24936052}.
+\end{thebibliography}
+\end{document}
