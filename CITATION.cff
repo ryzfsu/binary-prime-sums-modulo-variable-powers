@@ -6,6 +6,8 @@ title: "Binary prime sums modulo powers of the variable over finite fields"
 authors:
   - family-names: Zhang
     given-names: Ruiyi
+doi: 10.5281/zenodo.24945999
+url: "https://doi.org/10.5281/zenodo.24945999"
 preferred-citation:
   type: manuscript
   title: "Binary prime sums modulo powers of the variable over finite fields"
@@ -13,3 +15,7 @@ preferred-citation:
     - family-names: Zhang
       given-names: Ruiyi
   year: 2026
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.24945999
+  url: "https://doi.org/10.5281/zenodo.24945999"

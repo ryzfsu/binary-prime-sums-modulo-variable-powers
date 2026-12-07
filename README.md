@@ -2,7 +2,7 @@
 
 Ruiyi Zhang
 
-DOI: Pending Zenodo reservation.
+DOI: [10.5281/zenodo.24945999](https://doi.org/10.5281/zenodo.24945999)
 
 Repository: https://github.com/ryzfsu/binary-prime-sums-modulo-variable-powers
 
@@ -47,14 +47,17 @@ The main theorem uses exactly `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Citation
 
-Ruiyi Zhang, *Binary prime sums modulo powers of the variable over finite fields* (2026).
+Ruiyi Zhang, *Binary prime sums modulo powers of the variable over finite fields* (2026). Preprint, Zenodo. https://doi.org/10.5281/zenodo.24945999
 
 ```bibtex
 @misc{zhang2026binaryprimesums,
   author = {Zhang, Ruiyi},
   title = {Binary prime sums modulo powers of the variable over finite fields},
   year = {2026},
-  url = {https://github.com/ryzfsu/binary-prime-sums-modulo-variable-powers}
+  publisher = {Zenodo},
+  note = {Preprint},
+  doi = {10.5281/zenodo.24945999},
+  url = {https://doi.org/10.5281/zenodo.24945999}
 }
 ```
 

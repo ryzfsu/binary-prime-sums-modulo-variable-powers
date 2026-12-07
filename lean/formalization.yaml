@@ -60,8 +60,11 @@ sources:
   - title: "Binary prime sums modulo powers of the variable over finite fields"
     authors: ["Ruiyi Zhang"]
     type: "paper"
+    id: "https://doi.org/10.5281/zenodo.24945999"
+    license: "CC-BY-4.0"
+    location: "https://zenodo.org/records/24946000"
     relationship: "formalizes"
-    location: "https://github.com/ryzfsu/binary-prime-sums-modulo-variable-powers"
+    note: "The paper is published on Zenodo; this package formalizes its Theorem 1.1."
 
 alignment:
   namespace: "BinaryPrimeSums"
