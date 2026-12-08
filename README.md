@@ -2,7 +2,10 @@
 
 Ruiyi Zhang
 
-DOI: [10.5281/zenodo.24945999](https://doi.org/10.5281/zenodo.24945999)
+DOI: [10.5281/zenodo.24945999](https://doi.org/10.5281/zenodo.24945999)  
+Lean (Palomar): [PALOMAR-2026-12-08-000015](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000015), verified at commit
+[`945b8b2282a3a3c4276595d70515e1de755957af`](https://github.com/ryzfsu/binary-prime-sums-modulo-variable-powers/tree/945b8b2282a3a3c4276595d70515e1de755957af) of the `palomar` branch
+(its Lean files are identical to [`lean/`](lean/) on `main`)
 
 Repository: https://github.com/ryzfsu/binary-prime-sums-modulo-variable-powers
 
@@ -17,6 +20,8 @@ The Lean package proves that every residue class modulo $`X^k`$ contains a sum o
 Let $`K`$ be a finite field of cardinality $`q \ge 3`$. Let $`n`$ and $`k`$ be natural numbers with $`7 \le n`$, $`k \le n`$, and $`(4q+10)n^2 \le q^{n-k}`$. For every polynomial $`A`$ over $`K`$, there exist monic irreducible polynomials $`P`$ and $`Q`$ over $`K`$ of degrees $`n-1`$ and $`n`$, respectively, such that $`P+Q`$ is monic of degree $`n`$ and $`X^k`$ divides $`P+Q-A`$.
 
 ## Lean formalization
+
+The Palomar registry entry [PALOMAR-2026-12-08-000015](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000015) registers commit 945b8b2282a3a3c4276595d70515e1de755957af of the `palomar` branch.
 
 Lean represents the field by `Field K` and `Fintype K`, with `q = Fintype.card K`. The variables `n` and `k` are natural numbers, and `n-k` uses natural subtraction. The witnesses belong to `primes K (n-1)` and `primes K n`. These finite sets consist of the monic irreducible polynomials of the indicated degrees. The conclusion places `P+Q` in `monics K n` and asserts `X^k ∣ P+Q-A`.
 
